@@ -1,0 +1,460 @@
+
+game.c,404
+#define NOB_IMPLEMENTATION2,20
+#define NOB_STRIP_PREFIX3,47
+#define FPS 7,108
+#define DISPLAY_WIDTH 8,123
+#define DISPLAY_HEIGHT 9,149
+static uint32_t display[display11,177
+#define AUDIO_SAMPLE_RATE 13,233
+#define AUDIO_CHANNELS 15,348
+#define AUDIO_CAPACITY 16,373
+int16_t audio[audio17,435
+Game game_init(19,467
+void game_update(32,788
+void game_key_up(36,840
+void game_key_down(41,912
+
+main.c,15
+int main(5,60
+
+nob.c,90
+#define NOB_IMPLEMENTATION1,0
+#define NOB_STRIP_PREFIX2,27
+Cmd cmd 5,70
+int main(6,85
+
+game.h,266
+#define GAME_H_2,16
+    size_t fps;8,91
+    uint32_t *display;display10,112
+    size_t display_width;11,135
+    size_t display_height;12,161
+    int16_t *audio;audio15,205
+    size_t audio_sample_rate;16,225
+    size_t audio_channels;17,255
+} Game;18,282
+
+nob.h,16804
+#define NOB_H_102,4530
+#        define _CRT_SECURE_NO_WARNINGS 105,4595
+#define NOBDEF114,4918
+#define NOB_ASSERT 119,4993
+#define NOB_REALLOC 124,5084
+#define NOB_FREE 129,5175
+#            define NOB_DEPRECATED(135,5326
+#            define NOB_DEPRECATED(137,5439
+#            define NOB_DEPRECATED(139,5529
+#    define NOB_DEPRECATED(143,5622
+#    define WIN32_LEAN_AND_MEAN158,5899
+#    define _WINUSER_159,5931
+#    define _WINGDI_160,5953
+#    define _IMM_161,5974
+#    define _WINCON_162,5992
+#    define NOB_LINE_END 187,6464
+#    define NOB_LINE_END 189,6502
+#        define NOB_PRINTF_FORMAT(195,6692
+#        define NOB_PRINTF_FORMAT(197,6845
+#    define NOB_PRINTF_FORMAT(201,7063
+#define NOB_UNUSED(204,7131
+#define NOB_TODO(205,7171
+#define NOB_UNREACHABLE(206,7289
+#define NOB_ARRAY_LEN(208,7422
+#define NOB_ARRAY_GET(209,7484
+    NOB_INFO,213,7615
+    NOB_WARNING,214,7629
+    NOB_ERROR,215,7646
+    NOB_NO_LOGS,216,7661
+} Nob_Log_Level;217,7678
+typedef void (Nob_Log_Handler)222,7828
+NOB_DEPRECATED(223,7912
+typedef Nob_Log_Handler nob_log_handler;224,8167
+NOBDEF Nob_Log_Handler nob_default_log_handler;229,8320
+NOBDEF Nob_Log_Handler nob_cancer_log_handler;230,8368
+NOBDEF Nob_Log_Handler nob_null_log_handler;231,8415
+NOBDEF void nob_log(233,8461
+#define nob_shift(237,8696
+#define nob_shift_args(242,9084
+    const char **items;items245,9161
+    size_t count;246,9185
+    size_t capacity;247,9203
+} Nob_File_Paths;248,9224
+    NOB_FILE_REGULAR 251,9258
+    NOB_FILE_DIRECTORY,252,9284
+    NOB_FILE_SYMLINK,253,9308
+    NOB_FILE_OTHER,254,9330
+} Nob_File_Type;255,9350
+    NOB_WALK_CONT,267,9925
+    NOB_WALK_SKIP,269,10010
+    NOB_WALK_STOP,271,10083
+} Nob_Walk_Action;272,10102
+    const char *path;path276,10175
+    Nob_File_Type type;278,10233
+    size_t level;280,10314
+    void *data;data282,10383
+    Nob_Walk_Action *action;action285,10520
+} Nob_Walk_Entry;286,10549
+typedef bool (*Nob_Walk_Func)Nob_Walk_Func295,10993
+    void *data;data299,11111
+    bool post_order;301,11198
+} Nob_Walk_Dir_Opt;302,11219
+#define nob_walk_dir(306,11327
+    char *name;name309,11449
+    bool error;310,11465
+        WIN32_FIND_DATA win32_data;314,11509
+        HANDLE win32_hFind;315,11545
+        bool win32_init;316,11573
+        DIR *posix_dir;posix_dir318,11604
+        struct dirent *posix_ent;posix_ent319,11628
+    } nob__private;321,11679
+} Nob_Dir_Entry;322,11772
+#define nob_return_defer(336,12363
+#define NOB_DA_INIT_CAP 340,12505
+#define NOB_DECLTYPE_CAST(344,12560
+#define NOB_DECLTYPE_CAST(346,12609
+#define nob_da_reserve(349,12661
+#define nob_da_append(364,13861
+#define nob_da_free(370,14074
+#define nob_da_append_many(373,14163
+#define nob_da_resize(380,14670
+#define nob_da_pop(386,14855
+#define nob_da_first(387,14936
+#define nob_da_last(388,15007
+#define nob_da_remove_unordered(389,15089
+#define nob_da_foreach(417,15936
+#define nob_fa_append(420,16145
+    char *items;items425,16300
+    size_t count;426,16317
+    size_t capacity;427,16335
+} Nob_String_Builder;428,16356
+#define nob_swap(430,16379
+NOBDEF int nob_sb_appendf(433,16522
+#define nob_sb_append_buf(447,17075
+#define nob_sb_append_cstr(450,17206
+#define nob_sb_append_null(459,17542
+#define nob_sb_append 461,17604
+#define nob_sb_free(464,17690
+typedef HANDLE Nob_Proc;468,17768
+#define NOB_INVALID_PROC 469,17793
+typedef HANDLE Nob_Fd;470,17839
+#define NOB_INVALID_FD 471,17862
+typedef int Nob_Proc;473,17912
+#define NOB_INVALID_PROC 474,17934
+typedef int Nob_Fd;475,17964
+#define NOB_INVALID_FD 476,17984
+    Nob_Fd read;484,18194
+    Nob_Fd write;485,18211
+} Nob_Pipe;486,18229
+    Nob_Proc *items;items491,18303
+    size_t count;492,18324
+    size_t capacity;493,18342
+} Nob_Procs;494,18363
+NOB_DEPRECATED(506,18700
+    const char **items;items515,19235
+    size_t count;516,19259
+    size_t capacity;517,19277
+} Nob_Cmd;518,19298
+    Nob_Procs *async;async523,19463
+    size_t max_procs;525,19565
+    bool dont_reset;527,19636
+    const char *stdin_path;stdin_path529,19687
+    const char *stdout_path;stdout_path531,19746
+    const char *stderr_path;stderr_path533,19806
+} Nob_Cmd_Opt;534,19835
+    Nob_Fd fdin;575,21131
+    Nob_Cmd cmd;577,21203
+    bool err2out;579,21308
+} Nob_Chain;580,21326
+    const char *stdin_path;stdin_path583,21357
+} Nob_Chain_Begin_Opt;584,21385
+#define nob_chain_begin(585,21408
+    bool err2out;589,21606
+    bool dont_reset;590,21624
+} Nob_Chain_Cmd_Opt;591,21645
+#define nob_chain_cmd(592,21666
+    Nob_Procs *async;async596,21880
+    size_t max_procs;597,21902
+    const char *stdout_path;stdout_path598,21924
+    const char *stderr_path;stderr_path599,21953
+} Nob_Chain_End_Opt;600,21982
+#define nob_chain_end(601,22003
+#define NOB_NANOS_PER_SEC 607,22248
+#define nob_cmd_run(614,22587
+    Nob_Fd *fdin;fdin641,23345
+    Nob_Fd *fdout;fdout642,23363
+    Nob_Fd *fderr;fderr643,23382
+} Nob_Cmd_Redirect;644,23401
+#define nob_cmd_append(652,23757
+#define nob_cmd_extend(658,24070
+#define nob_cmd_free(662,24234
+NOB_DEPRECATED(665,24311
+#define NOB_TEMP_CAPACITY 717,26836
+#       define nob_cc(773,29552
+#       define nob_cc(775,29634
+#       define nob_cc(777,29718
+#       define nob_cc(779,29804
+#    define nob_cc(782,29877
+#    define nob_cc_flags(788,30022
+#    define nob_cc_flags(790,30127
+#    define nob_cc_output(796,30299
+#    define nob_cc_output(798,30457
+#  define nob_cc_inputs(803,30598
+#        define NOB_REBUILD_URSELF(816,31302
+#        define NOB_REBUILD_URSELF(818,31428
+#        define NOB_REBUILD_URSELF(822,31612
+#        define NOB_REBUILD_URSELF(824,31736
+#       define NOB_REBUILD_URSELF(827,31887
+#       define NOB_REBUILD_URSELF(829,32041
+#      define NOB_REBUILD_URSELF(833,32187
+#      define NOB_REBUILD_URSELF(835,32306
+#define NOB_GO_REBUILD_URSELF(863,33496
+#define NOB_GO_REBUILD_URSELF_PLUS(879,34050
+    size_t count;882,34185
+    const char *data;data883,34203
+} Nob_String_View;884,34225
+#define nob_sb_to_sv(903,35346
+#define SV_Fmt 907,35462
+#define SV_Arg(910,35516
+Nob_Log_Level nob_minimal_log_level 935,36475
+NOBDEF void nob__cmd_append(937,36524
+#define NOB_WIN32_ERR_MSG_SIZE 955,37102
+NOBDEF char *nob_win32_error_message(nob_win32_error_message958,37178
+NOBDEF void nob__go_rebuild_urself(989,38248
+static size_t nob_temp_size 1042,40104
+static char nob_temp[nob_temp1043,40137
+NOBDEF bool nob_mkdir_if_not_exists(1045,40185
+NOBDEF bool nob_copy_file(1069,40771
+NOBDEF void nob_cmd_render(1133,42654
+static void nob__win32_cmd_quote(1151,43281
+NOBDEF int nob_nprocs(1192,44739
+NOBDEF bool nob_cmd_run_opt(1203,44942
+NOBDEF bool nob_chain_begin_opt(1261,46793
+NOBDEF bool nob_chain_cmd_opt(1273,47127
+        Nob_Fd items[items1278,47274
+        size_t count;1279,47359
+static Nob_Fd nob__fd_stdout(1315,48386
+NOBDEF bool nob_chain_end_opt(1324,48533
+        Nob_Fd items[items1330,48670
+        size_t count;1331,48755
+NOBDEF uint64_t nob_nanos_since_unspecified_epoch(1399,51049
+NOBDEF Nob_Proc nob_cmd_run_async_redirect(1421,51660
+static Nob_Proc nob__cmd_start_process(1426,51835
+NOBDEF Nob_Proc nob_cmd_run_async(1519,55095
+NOBDEF Nob_Proc nob_cmd_run_async_and_reset(1524,55205
+NOBDEF Nob_Proc nob_cmd_run_async_redirect_and_reset(1531,55373
+NOBDEF Nob_Fd nob_fd_open_for_read(1550,55942
+NOBDEF Nob_Fd nob_fd_open_for_write(1583,56917
+NOBDEF void nob_fd_close(1618,58196
+NOBDEF bool nob_pipe_create(1627,58310
+NOBDEF bool nob_procs_wait(1656,59067
+NOBDEF bool nob_procs_flush(1665,59274
+NOBDEF bool nob_procs_wait_and_reset(1672,59410
+NOBDEF bool nob_proc_wait(1677,59505
+static int nob__proc_wait_async(1734,61051
+NOBDEF bool nob_procs_append_with_flush(1806,62848
+NOBDEF bool nob_cmd_run_sync_redirect(1817,63101
+NOBDEF bool nob_cmd_run_sync(1823,63306
+NOBDEF bool nob_cmd_run_sync_and_reset(1829,63446
+NOBDEF bool nob_cmd_run_sync_redirect_and_reset(1836,63618
+static Nob_Log_Handler *nob__log_handler nob__log_handler1855,64191
+NOBDEF void nob_set_log_handler(1857,64261
+NOBDEF Nob_Log_Handler *nob_get_log_handler(nob_get_log_handler1862,64356
+NOBDEF void nob_default_log_handler(1867,64440
+NOBDEF void nob_null_log_handler(1890,64972
+NOBDEF void nob_cancer_log_handler(1897,65128
+NOBDEF void nob_log(1918,65675
+NOBDEF bool nob_dir_entry_open(1926,65844
+NOBDEF bool nob_dir_entry_next(1951,66708
+NOBDEF void nob_dir_entry_close(1981,67735
+bool nob__walk_dir_opt_impl(1993,68262
+NOBDEF bool nob_walk_dir_opt(2078,71021
+NOBDEF bool nob_read_entire_dir(2091,71373
+NOBDEF bool nob_write_entire_file(2107,71879
+NOBDEF Nob_File_Type nob_get_file_type(2140,72651
+NOBDEF bool nob_delete_file(2166,73561
+NOBDEF bool nob_copy_directory_recursively(2200,74541
+NOBDEF char *nob_temp_strdup(nob_temp_strdup2264,76654
+NOBDEF char *nob_temp_strndup(nob_temp_strndup2274,76918
+NOBDEF void *nob_temp_alloc(nob_temp_alloc2283,77149
+NOBDEF char *nob_temp_vsprintf(nob_temp_vsprintf2293,77473
+NOBDEF char *nob_temp_sprintf(nob_temp_sprintf2311,77965
+NOBDEF void nob_temp_reset(2320,78160
+NOBDEF size_t nob_temp_save(2325,78221
+NOBDEF void nob_temp_rewind(2330,78286
+NOBDEF const char *nob_temp_sv_to_cstr(nob_temp_sv_to_cstr2335,78370
+NOBDEF int nob_needs_rebuild(2340,78482
+NOBDEF int nob_needs_rebuild1(2408,81355
+NOBDEF const char *nob_path_name(nob_path_name2413,81498
+NOBDEF bool nob_rename(2426,81866
+NOBDEF bool nob_read_entire_file(2445,82486
+NOBDEF int nob_sb_appendf(2482,83624
+NOBDEF void nob_sb_pad_align(2504,84281
+NOBDEF Nob_String_View nob_sv_chop_while(2513,84493
+NOBDEF Nob_String_View nob_sv_chop_by_delim(2527,84785
+NOBDEF bool nob_sv_chop_prefix(2547,85190
+NOBDEF Nob_String_View nob_sv_chop_left(2556,85403
+NOBDEF Nob_String_View nob_sv_from_parts(2570,85656
+NOBDEF Nob_String_View nob_sv_trim_left(2578,85815
+NOBDEF Nob_String_View nob_sv_trim_right(2588,86028
+NOBDEF Nob_String_View nob_sv_trim(2598,86253
+NOBDEF Nob_String_View nob_sv_from_cstr(2603,86365
+NOBDEF bool nob_sv_eq(2608,86478
+NOBDEF bool nob_sv_end_with(2617,86667
+NOBDEF bool nob_sv_starts_with(2629,87040
+NOBDEF int nob_file_exists(2642,87409
+NOBDEF const char *nob_get_current_dir_temp(nob_get_current_dir_temp2651,87598
+NOBDEF bool nob_set_current_dir(2678,88412
+NOBDEF char *nob_temp_dir_name(nob_temp_dir_name2695,88875
+NOBDEF char *nob_temp_file_name(nob_temp_file_name2718,89906
+NOBDEF char *nob_temp_file_ext(nob_temp_file_ext2741,90809
+NOBDEF char *nob_temp_running_executable_path(nob_temp_running_executable_path2755,91279
+#define NOB_STRIP_PREFIX_GUARD_2794,92674
+        #define TODO 2802,93268
+        #define UNREACHABLE 2803,93298
+        #define UNUSED 2804,93342
+        #define ARRAY_LEN 2805,93376
+        #define ARRAY_GET 2806,93416
+        #define INFO 2807,93456
+        #define WARNING 2808,93486
+        #define ERROR 2809,93522
+        #define NO_LOGS 2810,93554
+        #define Log_Level 2811,93590
+        #define minimal_log_level 2812,93630
+        #define log_handler 2813,93686
+        #define Log_Handler 2814,93730
+        #define set_log_handler 2815,93774
+        #define get_log_handler 2816,93826
+        #define null_log_handler 2817,93878
+        #define default_log_handler 2818,93932
+        #define cancer_log_handler 2819,93992
+        #define shift 2823,94288
+        #define shift_args 2824,94320
+        #define GO_REBUILD_URSELF 2825,94362
+        #define GO_REBUILD_URSELF_PLUS 2826,94418
+        #define File_Paths 2827,94484
+        #define FILE_REGULAR 2828,94526
+        #define FILE_DIRECTORY 2829,94572
+        #define FILE_SYMLINK 2830,94622
+        #define FILE_OTHER 2831,94668
+        #define File_Type 2832,94710
+        #define mkdir_if_not_exists 2833,94750
+        #define copy_file 2834,94810
+        #define copy_directory_recursively 2835,94850
+        #define read_entire_dir 2836,94924
+        #define WALK_CONT 2837,94976
+        #define WALK_SKIP 2838,95016
+        #define WALK_STOP 2839,95056
+        #define Walk_Action 2840,95096
+        #define Walk_Entry 2841,95140
+        #define Walk_Func 2842,95182
+        #define Walk_Dir_Opt 2843,95222
+        #define walk_dir 2844,95268
+        #define walk_dir_opt 2845,95306
+        #define write_entire_file 2846,95352
+        #define get_file_type 2847,95408
+        #define delete_file 2848,95456
+        #define Dir_Entry 2849,95500
+        #define dir_entry_open 2850,95540
+        #define dir_entry_next 2851,95590
+        #define dir_entry_close 2852,95640
+        #define return_defer 2853,95692
+        #define da_append 2854,95738
+        #define da_free 2855,95778
+        #define da_append_many 2856,95814
+        #define da_resize 2857,95864
+        #define da_reserve 2858,95904
+        #define da_last 2859,95946
+        #define da_first 2860,95982
+        #define da_pop 2861,96020
+        #define da_remove_unordered 2862,96054
+        #define da_foreach 2863,96114
+        #define fa_append 2864,96156
+        #define swap 2865,96196
+        #define String_Builder 2866,96226
+        #define read_entire_file 2867,96276
+        #define sb_appendf 2868,96330
+        #define sb_append_buf 2869,96372
+        #define sb_append_cstr 2870,96420
+        #define sb_append_null 2871,96470
+        #define sb_append 2872,96520
+        #define sb_pad_align 2873,96560
+        #define sb_free 2874,96606
+        #define Proc 2875,96642
+        #define INVALID_PROC 2876,96672
+        #define Fd 2877,96718
+        #define Pipe 2878,96744
+        #define pipe_create 2879,96774
+        #define Chain 2880,96818
+        #define Chain_Begin_Opt 2881,96850
+        #define chain_begin 2882,96902
+        #define chain_begin_opt 2883,96946
+        #define Chain_Cmd_Opt 2884,96998
+        #define chain_cmd 2885,97046
+        #define chain_cmd_opt 2886,97086
+        #define Chain_End_Opt 2887,97134
+        #define chain_end 2888,97182
+        #define chain_end_opt 2889,97222
+        #define INVALID_FD 2890,97270
+        #define fd_open_for_read 2891,97312
+        #define fd_open_for_write 2892,97366
+        #define fd_close 2893,97422
+        #define Procs 2894,97460
+        #define proc_wait 2895,97492
+        #define procs_wait 2896,97532
+        #define procs_wait_and_reset 2897,97574
+        #define procs_append_with_flush 2898,97636
+        #define procs_flush 2899,97704
+        #define Cmd 2900,97748
+        #define Cmd_Redirect 2901,97776
+        #define Cmd_Opt 2902,97822
+        #define cmd_run_opt 2903,97858
+        #define cmd_run 2904,97902
+        #define cmd_render 2905,97938
+        #define cmd_append 2906,97980
+        #define cmd_extend 2907,98022
+        #define cmd_free 2908,98064
+        #define cmd_run_async 2909,98102
+        #define cmd_run_async_and_reset 2910,98150
+        #define cmd_run_async_redirect 2911,98218
+        #define cmd_run_async_redirect_and_reset 2912,98284
+        #define cmd_run_sync 2913,98370
+        #define cmd_run_sync_and_reset 2914,98416
+        #define cmd_run_sync_redirect 2915,98482
+        #define cmd_run_sync_redirect_and_reset 2916,98546
+        #define temp_strdup 2917,98630
+        #define temp_strndup 2918,98674
+        #define temp_alloc 2919,98720
+        #define temp_sprintf 2920,98762
+        #define temp_vsprintf 2921,98808
+        #define temp_reset 2922,98856
+        #define temp_save 2923,98898
+        #define temp_rewind 2924,98938
+        #define path_name 2925,98982
+        #define needs_rebuild 2928,99150
+        #define needs_rebuild1 2929,99198
+        #define file_exists 2930,99248
+        #define get_current_dir_temp 2931,99292
+        #define set_current_dir 2932,99354
+        #define temp_dir_name 2933,99406
+        #define temp_file_name 2934,99454
+        #define temp_file_ext 2935,99504
+        #define temp_running_executable_path 2936,99552
+        #define String_View 2937,99630
+        #define temp_sv_to_cstr 2938,99674
+        #define sv_chop_by_delim 2939,99726
+        #define sv_chop_while 2940,99780
+        #define sv_chop_prefix 2941,99828
+        #define sv_chop_left 2942,99878
+        #define sv_trim 2943,99924
+        #define sv_trim_left 2944,99960
+        #define sv_trim_right 2945,100006
+        #define sv_eq 2946,100054
+        #define sv_starts_with 2947,100086
+        #define sv_end_with 2948,100136
+        #define sv_from_cstr 2949,100180
+        #define sv_from_parts 2950,100226
+        #define sb_to_sv 2951,100274
+        #define win32_error_message 2952,100312
+        #define nprocs 2953,100372
+        #define nanos_since_unspecified_epoch 2954,100406
+        #define NANOS_PER_SEC 2955,100486
